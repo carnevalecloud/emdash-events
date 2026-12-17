@@ -1,0 +1,16 @@
+---
+import { getEvents, EventCalendar, EventList } from "@carnevalecloud/emdash-events/astro";
+const now=new Date();
+const year=now.getUTCFullYear();
+const month=now.getUTCMonth()+1;
+const from=new Date(Date.UTC(year,month-1,1)).toISOString().slice(0,10);
+const to=new Date(Date.UTC(year,month,1)).toISOString().slice(0,10);
+const events=await getEvents({from,to});
+---
+<html lang="en">
+<head><title>Events calendar</title></head>
+<body><main><h1>Upcoming events</h1>
+<EventCalendar year={year} month={month} events={events}/>
+<EventList events={events}/>
+</main></body>
+</html>

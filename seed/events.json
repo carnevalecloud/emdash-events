@@ -1,0 +1,238 @@
+{
+  "version": "1",
+  "meta": {
+    "name": "Events for EmDash",
+    "description": "Event collections and taxonomies",
+    "author": "Carnevale"
+  },
+  "collections": [
+    {
+      "slug": "events",
+      "label": "Events",
+      "labelSingular": "Event",
+      "description": "One-time and recurring events",
+      "group": "Events",
+      "icon": "calendar",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "urlPattern": "/events/{slug}",
+      "routable": true,
+      "admin": {
+        "listColumns": [
+          "start_date",
+          "calendar",
+          "event_status"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "excerpt",
+          "label": "Excerpt",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "content",
+          "label": "Description",
+          "type": "portableText"
+        },
+        {
+          "slug": "featured_image",
+          "label": "Featured Image",
+          "type": "image"
+        },
+        {
+          "slug": "start_date",
+          "label": "Start date",
+          "type": "string",
+          "required": true,
+          "indexed": true,
+          "widget": "emdash-events:date"
+        },
+        {
+          "slug": "end_date",
+          "label": "End date (inclusive)",
+          "type": "string",
+          "widget": "emdash-events:date"
+        },
+        {
+          "slug": "all_day",
+          "label": "All day",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "slug": "start_time",
+          "label": "Start time",
+          "type": "string",
+          "widget": "emdash-events:time"
+        },
+        {
+          "slug": "end_time",
+          "label": "End time",
+          "type": "string",
+          "widget": "emdash-events:time"
+        },
+        {
+          "slug": "timezone",
+          "label": "Time zone (IANA)",
+          "type": "string",
+          "required": true,
+          "defaultValue": "America/New_York"
+        },
+        {
+          "slug": "recurrence",
+          "label": "Repeats",
+          "type": "json",
+          "widget": "emdash-events:recurrence"
+        },
+        {
+          "slug": "exceptions",
+          "label": "Occurrence overrides (advanced)",
+          "type": "json"
+        },
+        {
+          "slug": "event_status",
+          "label": "Event status",
+          "type": "string",
+          "defaultValue": "scheduled",
+          "widget": "emdash-events:status"
+        },
+        {
+          "slug": "calendar",
+          "label": "Calendar",
+          "type": "string",
+          "indexed": true
+        },
+        {
+          "slug": "location",
+          "label": "Location",
+          "type": "string"
+        },
+        {
+          "slug": "organizer",
+          "label": "Organizer",
+          "type": "string"
+        },
+        {
+          "slug": "registration_url",
+          "label": "Registration URL",
+          "type": "url"
+        },
+        {
+          "slug": "featured",
+          "label": "Featured",
+          "type": "boolean",
+          "defaultValue": false
+        }
+      ]
+    },
+    {
+      "slug": "event_venues",
+      "label": "Venues",
+      "labelSingular": "Venue",
+      "group": "Events",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "address",
+          "label": "Address",
+          "type": "text"
+        },
+        {
+          "slug": "website",
+          "label": "Website",
+          "type": "url"
+        },
+        {
+          "slug": "accessibility",
+          "label": "Accessibility",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "event_organizers",
+      "label": "Organizers",
+      "labelSingular": "Organizer",
+      "group": "Events",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "text"
+        },
+        {
+          "slug": "website",
+          "label": "Website",
+          "type": "url"
+        }
+      ]
+    },
+    {
+      "slug": "event_calendars",
+      "label": "Calendars",
+      "labelSingular": "Calendar",
+      "group": "Events",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "event_category",
+      "label": "Event categories",
+      "labelSingular": "Event category",
+      "hierarchical": true,
+      "collections": [
+        "events"
+      ]
+    },
+    {
+      "name": "event_tag",
+      "label": "Event tags",
+      "labelSingular": "Event tag",
+      "hierarchical": false,
+      "collections": [
+        "events"
+      ]
+    }
+  ]
+}

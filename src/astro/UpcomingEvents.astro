@@ -1,0 +1,8 @@
+---
+import { getEvents, type EventQuery } from "../query.js";
+import EventList from "./EventList.astro";
+interface Props extends EventQuery {limit?:number}
+const {limit=5,...query}=Astro.props;
+const events=(await getEvents(query)).slice(0,limit);
+---
+<EventList events={events}/>

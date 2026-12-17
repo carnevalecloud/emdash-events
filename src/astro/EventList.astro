@@ -1,0 +1,12 @@
+---
+import type { Occurrence } from "../core/model.js";
+interface Props { events: Occurrence[]; href?: (event:Occurrence)=>string; emptyMessage?:string }
+const {events,href=(event)=>"/events/"+encodeURIComponent(event.slug),emptyMessage="No upcoming events."}=Astro.props;
+---
+{events.length ? <ul class="event-list">{events.map(event=><li class="event-list-item">
+  <a href={href(event)}>{event.title}</a>
+  <time datetime={event.start}>{event.allDay?event.startDate:new Intl.DateTimeFormat(undefined,{timeZone:event.timezone,dateStyle:"medium",timeStyle:"short"}).format(new Date(event.start))}</time>
+  {event.status!=="scheduled"&&<span>{event.status}</span>}
+  {event.location&&<span>{event.location}</span>}
+  {event.excerpt&&<p>{event.excerpt}</p>}
+</li>)}</ul>:<p>{emptyMessage}</p>}

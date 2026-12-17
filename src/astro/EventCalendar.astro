@@ -1,0 +1,17 @@
+---
+import type { Occurrence } from "../core/model.js";
+interface Props{year:number;month:number;events:Occurrence[];href?:(event:Occurrence)=>string}
+const {year,month,events,href=(event)=>"/events/"+encodeURIComponent(event.slug)}=Astro.props;
+const first=new Date(Date.UTC(year,month-1,1));
+const start=new Date(first);start.setUTCDate(1-first.getUTCDay());
+const days=Array.from({length:42},(_,i)=>{const d=new Date(start);d.setUTCDate(d.getUTCDate()+i);return d;});
+---
+<div class="event-calendar"><table>
+  <caption>{first.toLocaleDateString("en",{month:"long",year:"numeric",timeZone:"UTC"})}</caption>
+  <thead><tr>{["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"].map(day=><th scope="col">{day}</th>)}</tr></thead>
+  <tbody>{Array.from({length:6},(_,week)=><tr>{days.slice(week*7,week*7+7).map(day=>{
+    const date=day.toISOString().slice(0,10);
+    return <td data-outside={day.getUTCMonth()!==month-1?"true":"false"}><time datetime={date}>{day.getUTCDate()}</time>
+      {events.filter(event=>event.startDate<=date&&event.endDate>=date).map(event=><div class="calendar-event"><a href={href(event)}>{event.title}</a></div>)}</td>;
+  })}</tr>)}</tbody>
+</table></div>
