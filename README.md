@@ -40,6 +40,14 @@ import eventsPlugin from "@carnevalecloud/emdash-events";
 plugins: [eventsPlugin()],
 ```
 
+Ensure the host has its standard EmDash live collection in `src/live.config.ts`:
+
+```ts
+import { defineLiveCollection } from "astro:content";
+import { emdashLoader } from "emdash/runtime";
+export const collections = { _emdash: defineLiveCollection({ loader: emdashLoader() }) };
+```
+
 Native plugins execute in the host process, so install only trusted code. A rebuild/deploy is needed to add the admin extension. The plugin's private calendar route requires EmDash's `content:read_drafts` permission, intended for editors and administrators. Public sites use the server query helper instead.
 
 ### Install the content model
@@ -146,10 +154,22 @@ npm pack --dry-run
 
 The package contains a built server entrypoint and source React/Astro entrypoints as required by EmDash. The core module is framework-agnostic. EmDash and host React/Kumo are peers to avoid duplicate admin runtimes.
 
+### Verification
+
+The preview was checked with EmDash 1.8.0, Astro 6.4.8 and Node 24:
+
+- TypeScript typecheck and server package build.
+- 10 automated core tests, including DST, recurring events, multi-day events, overrides, import validation and iCalendar formatting.
+- Seed validation and actual fresh SQLite database application (4 collections, 27 fields, 2 taxonomies).
+- Package dry-run and descriptor/runtime import.
+- Disposable Astro/EmDash development host: public Astro components rendered three published occurrences and no draft occurrences; the private calendar route returned HTTP 401 without authentication and HTTP 200 with six occurrences (three published, three draft) when authenticated.
+
+The smoke host used a local filesystem session driver. For a production host, use your chosen Astro adapter and its supported session configuration. Astro emitted a Vite version warning in development (Vite 8 was resolved; Astro 6 expects Vite 7); align the host's Vite version according to Astro's requirements. Full browser-facing UI interaction tests, publish-validation end-to-end tests, adapter production builds, and real client migrations remain outstanding.
+
 ### Current limitations and roadmap
 
 - 0.1 preview: calendar read/navigation, master editor, recurrence widget and advanced override JSON, validation hooks, core helpers.
-- Next: disposable-site end-to-end verification, filter category/calendar relations, native venue and organizer reference fields, polished exception editor, event import preview UI/commit with duplicate protection, dashboard widget, drag-to-reschedule with confirmation and revision checks.
+- Next: browser-facing and production-adapter end-to-end verification, filter category/calendar relations, native venue and organizer reference fields, polished exception editor, event import preview UI/commit with duplicate protection, dashboard widget, drag-to-reschedule with confirmation and revision checks.
 - Later: WordPress migration, CSV/iCalendar import, public calendar navigation and accessible mobile agenda, registration/booking integration, MCP tools.
 - The query engine expands at most 5,000 series within 366 days, fails explicitly beyond the bound, and is designed for small/medium client calendars; indexed occurrence storage is a future optimization.
 - Hosting and event detail routes are intentionally the consuming Astro project's responsibility. This release has no booking/payments, npm publication, registry listing or production deployment.
